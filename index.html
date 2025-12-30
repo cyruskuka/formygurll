@@ -1,0 +1,139 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<script src="https://kit.fontawesome.com/a14ae32021.js" crossorigin="anonymous"></script>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>This one is for my Queen</title>
+
+<style type="text/css">
+@font-face {
+	font-family: digit;
+	src: url('digital-7_mono.ttf') format("truetype");
+}
+</style>
+<link href="css/default.css" type="text/css" rel="stylesheet">
+<script type="text/javascript" src="js/jquery.js"></script>
+<script type="text/javascript" src="js/garden.js"></script>
+<script type="text/javascript" src="js/functions.js"></script>
+
+</head>
+
+<script>
+document.addEventListener("click", function () {
+  const music = document.getElementById("music");
+  const hint = document.getElementById("tapHint");
+
+  if (music.paused) {
+    music.play();
+  }
+
+  if (hint) {
+    hint.style.opacity = "0";
+    setTimeout(() => {
+      hint.style.display = "none";
+    }, 1500);
+  }
+}, { once: true });
+</script>
+
+<body>
+
+<div id="tapHint" style="
+  text-align:center;
+  color:#ff69b4;
+  font-size:14px;
+  margin-top:10px;
+  opacity:1;
+  transition: opacity 1.5s ease;
+">
+  Tap anywhere 💖
+</div>
+
+<audio id="music" loop>
+  <source src="music/ordinary.mp3" type="audio/mpeg">
+</audio>
+
+<div id="mainDiv">
+	<div id="content">
+		<div id="code">
+			<span class="comments">/**</span><br />
+			<span class="space"/><span class="comments">*THE CODE OF LOVE</span><br />
+			<span class="space"/><span class="comments">*//</span><br />
+			Hey Kairetu 💖<br />
+			Do you remember the day we first met?<br />
+			<span class="comments">// Pale Nyuma ya Hall 4 Time Ya Elections. </span><br />
+			From that moment, something lit up inside me;<br />
+			<span class="comments">// Your face, your voice, the way you spoke</span><br />
+			it all stayed with me, quietly settling into my heart.;<br />
+			As days passed, that spark grew into something deeper;<br />
+			What started as kujuana slowly turned into love;<br />
+			Step by step, we found ourselves choosing each other;<br />
+			We have shared so many beautiful moments together;<br />
+			laughing, learning, growing closer every time;<br />
+			Yes, we have had our fights too;<br />
+			<span class="comments">// but even in those moments, our bond never broke.</span><br />
+			If anything, it always came back stronger;<br />
+			<br>
+			<br>
+			So this is me, saying it simply and honestly:<br />
+			Baby, I will love you forever;<br />
+			And I will keep choosing you, today, tomorrow, and always 😌💖;<br />
+			<br>
+			<br>
+			Now If you want to hug me you can touch the heart below<br />
+			<br>
+			<span id="heartspan">
+			<a href="image.jpg"><i class="fas fa-heart" id="icon"></i></a>
+			</span>
+		</div>
+		<div id="loveHeart">
+			<canvas id="garden"></canvas>
+			<div id="words">
+				<div id="messages">
+					 Utaishi Kuwa My QUEEN FOREVER
+					<div id="elapseClock"></div>
+				</div>
+				<div id="loveu">
+					I LOVE YOU SO MUCH<br/>
+					<div class="signature">-Your Manzzzz(Kuka)</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script type="text/javascript">
+var offsetX = $("#loveHeart").width() / 2;
+var offsetY = $("#loveHeart").height() / 2 - 55;
+var together = new Date();
+together.setFullYear(2025, 2, 3);
+together.setHours(16);
+together.setMinutes(30);
+together.setSeconds(0);
+together.setMilliseconds(0);
+
+if (!document.createElement('canvas').getContext) {
+	var msg = document.createElement("div");
+	msg.id = "errorMsg";
+	msg.innerHTML = "Your browser doesn't support HTML5!<br/>Recommend use Chrome 14+/IE 9+/Firefox 7+/Safari 4+"; 
+	document.body.appendChild(msg);
+	$("#code").css("display", "none")
+	$("#copyright").css("position", "absolute");
+	$("#copyright").css("bottom", "10px");
+	document.execCommand("stop");
+} else {
+	setTimeout(function () {
+		startHeartAnimation();
+	}, 5000);
+
+	timeElapse(together);
+	setInterval(function () {
+		timeElapse(together);
+	}, 500);
+
+	adjustCodePosition();
+	$("#code").typewriter();
+}
+</script>
+</body>
+</html>
